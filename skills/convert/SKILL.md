@@ -138,7 +138,7 @@ When the API ignores an option or replaces an unsupported value with its default
 
 ### Text to speech and transcription
 
-Text to speech, voice cloning and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs, cloned voices and transcripts.
+Text to speech and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs and transcripts.
 
 ### Reuse an AI Studio custom converter
 
@@ -364,13 +364,13 @@ Use when: standard pdf_to_csv/excel returns garbled output, the document has nes
 
 #### AI speech (text to speech, transcription)
 
-Text to speech, voice cloning and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs, cloned voices and transcripts.
+Text to speech and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs and transcripts.
 
 #### AI Subtitle Translation
 
 | Type | What it does |
 |---|---|
-| `convert.ai_translate_srt` | Translate an SRT subtitle file into another language while preserving timestamps. Specify the target language via the `language` option. |
+| `convert.ai_translate_srt` | Translate an SRT subtitle file into another language while preserving timestamps. 60 target languages and regional variants. The `language` option takes a code, not a name: `es_MX`, `pt_BR`, `fr_CA`, `yue_HK` and so on (`Spanish` is refused). `ctio describe ai_translate_srt` or `get_converter_info` lists every code. |
 
 Use when: user has subtitles in one language and needs them in another. Faster and cheaper than human translation, good enough for most viewing use cases.
 
