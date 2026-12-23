@@ -1,7 +1,7 @@
 ---
 name: transcribe
 description: Transcribe recordings to text (speech to text) with Conversion Tools. Use when the user wants a transcript of an MP3, WAV or FLAC file, or of the sound in a video - an interview, a meeting, a lecture, a podcast episode, a voice memo. 54 languages, detected automatically, plain text output.
-compatibility: Works in Claude Code, Cowork and claude.ai through the Conversion Tools tools bundled in this plugin. With a shell, it uses the ctio command-line tool when that is already on the machine.
+compatibility: Works in Claude Code, Cowork and claude.ai through the Conversion Tools tools bundled in this plugin.
 metadata:
   author: conversiontools
   version: "2.1"
@@ -20,15 +20,7 @@ Turns an MP3, WAV or FLAC recording into a plain text file with the full transcr
 
 ## How to run it
 
-The **convert** skill says when to use `ctio` and when to use the hosted tools, and what to ask the user first.
-
-With `ctio`:
-
-```bash
-ctio convert -t ai_mp3_to_text interview.mp3 interview.txt
-```
-
-With the hosted tools: `convert_file` with `converter` `convert.ai_mp3_to_text` and the recording as `url` or `file_id`. Recordings are usually too big for `file_content`, so upload them with `request_upload_url` first.
+Call `convert_file` with `converter` `convert.ai_mp3_to_text` and the recording as `url` or `file_id`. Recordings are usually too big for `file_content`, so upload them with `request_upload_url` first, as the **convert** skill describes.
 
 The result is a download link valid for about 30 seconds. Fetch it right away; if it expired, or the conversion is still running, call `get_download_url` with the task id. Never write the transcript some other way and present it as the result.
 

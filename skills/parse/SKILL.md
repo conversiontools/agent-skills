@@ -1,7 +1,7 @@
 ---
 name: parse
 description: Pull named fields out of documents (invoices, receipts, purchase orders, bills of lading, bank statements, contracts, forms, scans, photos of paper) as structured JSON, CSV or Excel with Parse by Conversion Tools. Use when the user wants specific data from a PDF or a photo, the same fields from many documents, or a saved field list to reuse.
-compatibility: Works in Claude Code, Cowork and claude.ai through the parse_* tools bundled in this plugin. With a shell, it can use the ctio command-line tool when that is already on the machine.
+compatibility: Works in Claude Code, Cowork and claude.ai through the parse_* tools bundled in this plugin.
 metadata:
   author: conversiontools
   version: "2.0"
@@ -12,7 +12,7 @@ metadata:
 
 Describe the fields, send a PDF, scan or photo, and get those fields back with their values. The same field list works across suppliers, form versions and scan quality. The document is sent to Conversion Tools under the user's own account.
 
-## The hosted tools
+## The tools
 
 | Tool | What it does |
 |------|--------------|
@@ -63,16 +63,6 @@ On claude.ai and in Cowork the user connects the plugin once first: **Customize 
 - One page is billed per document page. The same document with the same fields comes from storage and costs no pages.
 - When the monthly pages are used up, say so and point to <https://parse.conversiontools.io/pricing>.
 
-## With ctio
-
-When the **convert** skill's check finds `ctio` on the machine and the user agreed to use it, one command does the whole job and waits for the result:
-
-```bash
-ctio parse invoice.pdf --schema fields.json -o out.json   # only the fields in the list
-ctio parse invoice.pdf --schema-id <schema_id>            # a saved field list
-ctio parse --id <extraction_id>                           # an earlier extraction
-```
-
-Exit code 0 means the data is there. If it stops with `No Parse API key found`, use the hosted tools above and don't ask the user for a key.
+## Using Parse in an application
 
 To call Parse from their own application, the user finds the API documentation at <https://parse.conversiontools.io/docs>.

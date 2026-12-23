@@ -22,7 +22,7 @@ The plugin connects Claude to the hosted Conversion Tools server at `mcp.convers
 
 ## What the plugin runs, sends and saves
 
-- **Runs:** on a machine that already has `ctio`, the Conversion Tools command-line tool, Claude checks its version, asks you once, and then uses it for conversions. Without `ctio`, or if you say no, Claude uses the hosted server. The plugin doesn't add software to your machine and doesn't sign in to `ctio` for you. More about it: [ctio](https://conversiontools.io/docs/ctio).
+- **Runs:** no software on your machine. Claude uses the tools of the hosted server above.
 - **Sends:** the files, links and instructions you give it for a conversion go to Conversion Tools over HTTPS, under your account. AI-powered converters, document extraction and transcription read the content of the file with AI.
 - **Saves:** results are saved where you ask for them. Custom converters and saved field lists stay in your Conversion Tools account so you can use them again.
 
