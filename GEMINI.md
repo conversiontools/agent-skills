@@ -1,6 +1,6 @@
 # Conversion Tools Gemini Extension
 
-This extension converts files between 140+ formats using Conversion Tools, via the hosted MCP server (`https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media`). It can also **build a custom converter** from a plain-language description when no standard converter fits.
+This extension converts files between 140+ formats using Conversion Tools, via the hosted MCP server (`https://mcp.conversiontools.io/mcp`). It can also **build a custom converter** from a plain-language description when no standard converter fits.
 
 ## Authentication
 

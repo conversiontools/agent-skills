@@ -1,10 +1,10 @@
 ---
 name: convert
-description: Convert files between 140+ formats using Conversion Tools. Two surfaces are available - the `ctio` CLI (preferred when shell access is available) and the hosted Conversion Tools MCP server (zero-install, works everywhere). Covers documents (Word, PDF, Excel, PowerPoint), data formats (JSON, CSV, XML, YAML, Parquet), images (PNG, JPG, WebP, AVIF, HEIC, JXL, SVG), audio (MP3, WAV, FLAC), video (MOV, MKV, AVI to MP4), e-books (EPUB, MOBI, AZW), OCR text extraction, AI-powered data extraction, subtitle conversion (SRT, VTT, ASS), and website screenshots. Plus build custom converters on demand - describe a transformation in plain language and Conversion Tools creates, runs, and returns a reusable converter when no standard one fits.
+description: Convert files between 140+ formats using Conversion Tools. Two surfaces are available - the `ctio` CLI (preferred when shell access is available) and the hosted Conversion Tools MCP server (zero-install, works everywhere). Covers documents (Word, PDF, Excel, PowerPoint), data formats (JSON, CSV, XML, YAML, Parquet), images (PNG, JPG, WebP, AVIF, HEIC, JXL, SVG), audio (MP3, WAV, FLAC), video (MOV, MKV, AVI to MP4), e-books (EPUB, MOBI, AZW), OCR text extraction, AI-powered data extraction, AI text-to-speech (TTS), AI speech-to-text transcription (STT), subtitle conversion (SRT, VTT, ASS), and website screenshots. Plus build custom converters on demand - describe a transformation in plain language and Conversion Tools creates, runs, and returns a reusable converter when no standard one fits.
 compatibility: Works with any agent that has shell access (via the ctio CLI) or MCP support (via the hosted MCP server) - including Claude Code, Grok Build, Cursor, OpenAI Codex, and Claude Desktop.
 metadata:
   author: conversiontools
-  version: "1.9"
+  version: "1.10"
   website: https://conversiontools.io
 ---
 
@@ -119,9 +119,9 @@ ctio task list --status ERROR --limit 10
 
 When the API ignores an option or replaces an unsupported value with its default, ctio prints a `warning:` line on stderr and the conversion still runs. Treat a warning as "the result is not what was asked for": fix the option and rerun instead of handing the output to the user.
 
-### Transcription
+### Text to speech and transcription
 
-Speech to text has its own skill: **transcribe** (`skills/transcribe/SKILL.md`).
+Text to speech and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs and transcripts.
 
 ### Reuse an AI Studio custom converter
 
@@ -166,7 +166,7 @@ ctio parse --id <extraction_id>                          # fetch, or keep waitin
 
 ### Conversion type names
 
-The `-t` flag accepts the same conversion type names as the MCP `convert_file` tool's `converter` parameter (e.g. `convert.pdf_to_excel` or just `pdf_to_excel` - the `convert.` prefix is auto-prepended). Run `ctio list` to browse the live registry and `ctio describe <type>` for a converter's options.
+The `-t` flag accepts the same conversion type names as the MCP `convert_file` tool's `converter` parameter (e.g. `convert.pdf_to_excel` or just `pdf_to_excel` - the `convert.` prefix is auto-prepended). Some converters also answer to a clearer name (`ai_text_to_speech` for `ai_text_to_mp3`, which also writes WAV). Run `ctio list` to browse the live registry and `ctio describe <type>` for a converter's options.
 
 ---
 
@@ -179,10 +179,10 @@ If `ctio` is not available, use the hosted Conversion Tools MCP server. If the M
 If the MCP server is not connected, add it to your agent. The server endpoint is:
 
 ```
-https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media
+https://mcp.conversiontools.io/mcp?toolsets=all
 ```
 
-This is the address the plugin connects with. It offers file conversion, custom converters (`studio_*`) and document data extraction (`parse_*`), and does not generate audio, images or video with AI. To keep the server lighter on your context, name only the toolsets you need, e.g. `toolsets=convert` or `toolsets=convert,studio`. If a `studio_*` or `parse_*` tool is missing, the server was added without them: tell the user to re-add it with `toolsets=all`.
+This is the address the plugin connects with. It offers file conversion, custom converters (`studio_*`) and document data extraction (`parse_*`). To keep the server lighter on your context, name only the toolsets you need, e.g. `toolsets=convert` or `toolsets=convert,studio`. If a `studio_*` or `parse_*` tool is missing, the server was added without them: tell the user to re-add it with `toolsets=all`.
 
 Per-agent setup instructions (Claude Code, Grok Build, Cursor, OpenAI Codex, and any MCP client) are at <https://conversiontools.io/docs/agents>. Restart your agent after adding the server - MCP server changes require a restart to take effect.
 
@@ -345,9 +345,9 @@ Pull structured data out of complex documents and images. AI handles layout drif
 
 Use when: standard pdf_to_csv/excel returns garbled output, the document has nested tables, OCR alone is not enough, or the user wants typed fields (dates, amounts, IDs) rather than raw text.
 
-#### AI transcription (speech to text)
+#### AI speech (text to speech, transcription)
 
-Transcription has its own skill: **transcribe** (`skills/transcribe/SKILL.md`). It covers MP3, WAV and FLAC recordings in 54 languages.
+Text to speech and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs and transcripts.
 
 #### AI Subtitle Translation
 

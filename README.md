@@ -35,7 +35,7 @@ Start Codex, open the plugins browser with `/plugins`, and install the `conversi
 
 ### Grok Build
 
-Once listed in the Grok marketplace, run `/marketplace` inside Grok Build and install `conversiontools`. In the meantime, add the MCP server with `grok mcp add conversiontools --url "https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media"`.
+Once listed in the Grok marketplace, run `/marketplace` inside Grok Build and install `conversiontools`. In the meantime, add the MCP server with `grok mcp add conversiontools --url "https://mcp.conversiontools.io/mcp?toolsets=all"`.
 
 ### Gemini CLI
 
@@ -69,18 +69,18 @@ Or download a binary from <https://github.com/conversiontools/ctio/releases> - c
 Connect to the hosted MCP server:
 
 ```
-https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media
+https://mcp.conversiontools.io/mcp
 ```
 
-That URL offers file conversion, custom converters (AI Studio) and document data extraction (Parse), the same as this plugin. It does not generate audio, images or video with AI.
+That URL offers the conversion tools. Add `?toolsets=all` for custom converters (AI Studio) and document data extraction (Parse), which this plugin turns on for you.
 
 ---
 
 | Skill | Description |
 |-------|-------------|
-| [convert](https://github.com/conversiontools/agent-skills/tree/main/skills/convert) | Convert files between 140+ formats using Conversion Tools. Two surfaces - the `ctio` CLI (preferred when shell access is available) and the hosted MCP server (zero-install). Supports documents, data formats (incl. Parquet), images (incl. JXL), audio, video, e-books, OCR, AI extraction, transcription, subtitles (SRT, VTT, ASS), and website screenshots. Plus build a custom converter from a plain-language description (AI Studio) when no standard one fits. |
+| [convert](https://github.com/conversiontools/agent-skills/tree/main/skills/convert) | Convert files between 140+ formats using Conversion Tools. Two surfaces - the `ctio` CLI (preferred when shell access is available) and the hosted MCP server (zero-install). Supports documents, data formats (incl. Parquet), images (incl. JXL), audio, video, e-books, OCR, AI extraction, text-to-speech (TTS), speech-to-text (STT), subtitles (SRT, VTT, ASS), and website screenshots. Plus build a custom converter from a plain-language description (AI Studio) when no standard one fits. |
 | [parse-integration](https://github.com/conversiontools/agent-skills/tree/main/skills/parse-integration) | Extract named fields from documents (invoices, receipts, purchase orders, bank statements, forms, scans) as structured JSON with Parse by Conversion Tools, and build a production integration against its API - API key, schema design, submit, poll until terminal, failure handling, webhooks instead of polling, and CSV/XLSX export. Includes copy-pasteable Python and Node.js clients. |
-| [transcribe](https://github.com/conversiontools/agent-skills/tree/main/skills/transcribe) | Transcribe MP3, WAV and FLAC recordings, or the sound of a video, to plain text. 54 languages, detected automatically. |
+| [voice](https://github.com/conversiontools/agent-skills/tree/main/skills/voice) | Narrate text, scripts and PDF, Word or Markdown files with 73 built-in voices in 22 languages, and transcribe MP3, WAV and FLAC recordings. MP3 or WAV output at spoken-word loudness. |
 
 ## Supported Conversions
 
@@ -88,11 +88,11 @@ That URL offers file conversion, custom converters (AI Studio) and document data
 - **Data**: JSON, CSV, XML, YAML, Parquet, JSONL, BSON, Excel - with validators and formatters
 - **Images**: PNG, JPG, WebP, AVIF, HEIC, JXL (JPEG XL), SVG, BMP, TIFF, GIF
 - **PDF**: Extract to Word, Excel, CSV, Text, HTML, Images (JPG, PNG, SVG, TIFF), EPUB
-- **Audio**: MP3, WAV, FLAC - plus AI transcription
+- **Audio**: MP3, WAV, FLAC - plus AI text-to-speech and speech-to-text
 - **Video**: MP4, MOV, MKV, AVI - plus audio extraction
 - **E-books**: EPUB, MOBI, AZW, AZW3, FB2, FBZ, PDF
 - **OCR**: Extract text from images and scanned PDFs - output as Text or searchable PDF
-- **AI-powered**: Smart extraction from complex documents, subtitle translation, transcription
+- **AI-powered**: Smart extraction from complex documents, subtitle translation, TTS, STT
 - **Subtitles**: SRT, VTT, ASS - bidirectional conversions
 - **Web**: Website screenshots to PDF, JPG, PNG
 - **Custom (AI Studio)**: describe a transformation in plain language and have a reusable converter built, run, and returned - for when no standard converter fits
