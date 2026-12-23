@@ -2,7 +2,7 @@
   "mcpServers": {
     "conversiontools": {
       "type": "http",
-      "url": "https://mcp.conversiontools.io/mcp?toolsets=all"
+      "url": "https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media"
     }
   }
 }

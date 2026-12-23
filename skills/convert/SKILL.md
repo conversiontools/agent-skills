@@ -4,7 +4,7 @@ description: Convert files between 140+ formats using Conversion Tools. Two surf
 compatibility: Works with any agent that has shell access (via the ctio CLI) or MCP support (via the hosted MCP server) - including Claude Code, Grok Build, Cursor, OpenAI Codex, and Claude Desktop.
 metadata:
   author: conversiontools
-  version: "1.8"
+  version: "1.9"
   website: https://conversiontools.io
 ---
 
@@ -72,26 +72,9 @@ which ctio || echo "ctio not installed - use MCP tools below"
 
 Full docs: <https://conversiontools.io/docs/ctio>. Releases: <https://github.com/conversiontools/ctio/releases>.
 
-### Install (one time)
+### If ctio is not installed
 
-Installing software is the user's call: if `ctio` is missing, ask before installing it, or use the MCP server instead. Install it only through a package manager:
-
-**Windows (scoop):**
-
-```bash
-scoop bucket add conversiontools https://github.com/conversiontools/scoop-bucket
-scoop install ctio
-```
-
-**macOS / Linux (Homebrew):**
-
-```bash
-brew install conversiontools/tap/ctio
-```
-
-Without scoop or Homebrew, point the user to the per-platform downloads at <https://conversiontools.io/docs/ctio#installation> rather than downloading binaries yourself.
-
-**Update:** `scoop update ctio` or `brew upgrade ctio`.
+Use the MCP server below; it does the same conversions. Do not install ctio yourself: that is the user's choice, and the steps for every platform are at <https://conversiontools.io/docs/ctio#installation>.
 
 ### Authenticate (one time)
 
@@ -136,9 +119,9 @@ ctio task list --status ERROR --limit 10
 
 When the API ignores an option or replaces an unsupported value with its default, ctio prints a `warning:` line on stderr and the conversion still runs. Treat a warning as "the result is not what was asked for": fix the option and rerun instead of handing the output to the user.
 
-### Text to speech and transcription
+### Transcription
 
-Text to speech and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs and transcripts.
+Speech to text has its own skill: **transcribe** (`skills/transcribe/SKILL.md`).
 
 ### Reuse an AI Studio custom converter
 
@@ -183,7 +166,7 @@ ctio parse --id <extraction_id>                          # fetch, or keep waitin
 
 ### Conversion type names
 
-The `-t` flag accepts the same conversion type names as the MCP `convert_file` tool's `converter` parameter (e.g. `convert.pdf_to_excel` or just `pdf_to_excel` - the `convert.` prefix is auto-prepended). Some converters also answer to a clearer name (`ai_text_to_speech` for `ai_text_to_mp3`, which also writes WAV). Run `ctio list` to browse the live registry and `ctio describe <type>` for a converter's options.
+The `-t` flag accepts the same conversion type names as the MCP `convert_file` tool's `converter` parameter (e.g. `convert.pdf_to_excel` or just `pdf_to_excel` - the `convert.` prefix is auto-prepended). Run `ctio list` to browse the live registry and `ctio describe <type>` for a converter's options.
 
 ---
 
@@ -196,10 +179,10 @@ If `ctio` is not available, use the hosted Conversion Tools MCP server. If the M
 If the MCP server is not connected, add it to your agent. The server endpoint is:
 
 ```
-https://mcp.conversiontools.io/mcp
+https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media
 ```
 
-That URL offers the conversion tools only, which keeps the server light on your context. Custom converters (`studio_*`) and document data extraction (`parse_*`) are opt-in toolsets: use `https://mcp.conversiontools.io/mcp?toolsets=all` (or e.g. `?toolsets=convert,studio`). This plugin already connects with every toolset. If a `studio_*` or `parse_*` tool is missing, the server was added without them: tell the user to re-add it with `?toolsets=all`.
+This is the address the plugin connects with. It offers file conversion, custom converters (`studio_*`) and document data extraction (`parse_*`), and does not generate audio, images or video with AI. To keep the server lighter on your context, name only the toolsets you need, e.g. `toolsets=convert` or `toolsets=convert,studio`. If a `studio_*` or `parse_*` tool is missing, the server was added without them: tell the user to re-add it with `toolsets=all`.
 
 Per-agent setup instructions (Claude Code, Grok Build, Cursor, OpenAI Codex, and any MCP client) are at <https://conversiontools.io/docs/agents>. Restart your agent after adding the server - MCP server changes require a restart to take effect.
 
@@ -323,25 +306,25 @@ Hosts that support MCP prompts list `convert`, `extract_data` and `build_convert
 
 ## Supported Categories
 
-205 converters across the categories below (snapshot, regenerated from the live registry). Use `conversiontools:list_converters` with a `category`, `input_format`, or `output_format` filter to discover specific converters - new formats are added regularly.
+Use `conversiontools:list_converters` with a `category`, `input_format`, or `output_format` filter to discover specific converters - new formats are added regularly.
 
-- **Office documents** (17) - Word (DOCX, DOC), PowerPoint (PPTX, PPT), Excel (XLSX, XLS), ODS, XML to/from PDF, HTML, CSV, JSON, ODS, Excel-XML/XLSX
-- **PDF** (15) - PDF to/from Word, Excel, CSV, HTML, Text, JPG, PNG, SVG, TIFF; plus OXPS to PDF, PDF to XPS, Website to PDF
-- **Data formats - JSON family** (10) - JSON, JSON Objects, XML, YAML to/from CSV, Excel, JSON, XML, YAML
-- **Data formats - CSV** (6) - CSV from BSON, RSS, Sitemap, XML; CSV to JSON, XML
-- **Data formats - XML** (2) - Validators and formatters
-- **Data formats - JSONL** (4) - JSONL to/from CSV, Excel
-- **Data formats - Parquet** (9) - Parquet to/from CSV, Excel, JSON, JSONL, XML
-- **Web feeds to Excel** (3) - BSON, RSS, Sitemap to Excel
-- **Images** (57) - PNG, JPG, WebP, AVIF, HEIC, JXL (JPEG XL), SVG, BMP, TIFF, GIF mutual conversion; plus output to PAM, PGM, PPM, YUV; plus EXIF removal
-- **E-books** (18) - EPUB, MOBI, AZW, AZW3, FB2, FBZ, PDF mutual conversion
-- **Audio** (5) - MP3, WAV, FLAC mutual conversion
-- **Video** (4) - MP4, MOV, MKV, AVI to MP4; plus audio extraction to MP3
-- **Subtitles** (19) - SRT, VTT, ASS, CSV, Excel (XLSX, XLS), Text bidirectional
-- **Markdown** (8) - Markdown to/from PDF, DOCX, HTML, EPUB, LaTeX, Text
-- **HTML / Web** (8) - URL/HTML to PDF, JPG, PNG, Word, CSV; HTML metadata extraction; HTML table to CSV; website screenshots
-- **OCR** (6) - Extract text from JPG, PNG, scanned PDFs; output as Text or searchable PDF
-- **AI-powered** (14) - see the expanded section below
+- **Office documents** - Word (DOCX, DOC), PowerPoint (PPTX, PPT), Excel (XLSX, XLS), ODS, XML to/from PDF, HTML, CSV, JSON, ODS, Excel-XML/XLSX
+- **PDF** - PDF to/from Word, Excel, CSV, HTML, Text, JPG, PNG, SVG, TIFF; plus OXPS to PDF, PDF to XPS, Website to PDF
+- **Data formats - JSON family** - JSON, JSON Objects, XML, YAML to/from CSV, Excel, JSON, XML, YAML
+- **Data formats - CSV** - CSV from BSON, RSS, Sitemap, XML; CSV to JSON, XML
+- **Data formats - XML** - Validators and formatters
+- **Data formats - JSONL** - JSONL to/from CSV, Excel
+- **Data formats - Parquet** - Parquet to/from CSV, Excel, JSON, JSONL, XML
+- **Web feeds to Excel** - BSON, RSS, Sitemap to Excel
+- **Images** - PNG, JPG, WebP, AVIF, HEIC, JXL (JPEG XL), SVG, BMP, TIFF, GIF mutual conversion; plus output to PAM, PGM, PPM, YUV; plus EXIF removal
+- **E-books** - EPUB, MOBI, AZW, AZW3, FB2, FBZ, PDF mutual conversion
+- **Audio** - MP3, WAV, FLAC mutual conversion
+- **Video** - MP4, MOV, MKV, AVI to MP4; plus audio extraction to MP3
+- **Subtitles** - SRT, VTT, ASS, CSV, Excel (XLSX, XLS), Text bidirectional
+- **Markdown** - Markdown to/from PDF, DOCX, HTML, EPUB, LaTeX, Text
+- **HTML / Web** - URL/HTML to PDF, JPG, PNG, Word, CSV; HTML metadata extraction; HTML table to CSV; website screenshots
+- **OCR** - Extract text from JPG, PNG, scanned PDFs; output as Text or searchable PDF
+- **AI-powered** - see the expanded section below
 
 ### AI-powered converters (expanded)
 
@@ -362,9 +345,9 @@ Pull structured data out of complex documents and images. AI handles layout drif
 
 Use when: standard pdf_to_csv/excel returns garbled output, the document has nested tables, OCR alone is not enough, or the user wants typed fields (dates, amounts, IDs) rather than raw text.
 
-#### AI speech (text to speech, transcription)
+#### AI transcription (speech to text)
 
-Text to speech and transcription have their own skill: **voice** (`skills/voice/SKILL.md`). Use it for narration, voice-overs and transcripts.
+Transcription has its own skill: **transcribe** (`skills/transcribe/SKILL.md`). It covers MP3, WAV and FLAC recordings in 54 languages.
 
 #### AI Subtitle Translation
 
