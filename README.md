@@ -1,118 +1,43 @@
-# `conversiontools/agent-skills`
+# Conversion Tools for Claude
 
-**[Conversion Tools](https://conversiontools.io) agent skills** - convert 140+ file formats directly from AI agents, build a custom converter from a plain-language description when none fits, or pull structured data out of documents with [Parse](https://parse.conversiontools.io).
+Convert files between 140+ formats, pull data out of documents, transcribe recordings, and build custom converters, right inside Claude.
 
-Two surfaces, same backend: the **`ctio` CLI** for terminal-first agents, and the hosted **MCP server** for zero-install / web-based agents. The skill teaches your agent to pick the right one.
+## What you can ask
 
-One repo, every agent. Full per-agent setup is at <https://conversiontools.io/docs/agents>.
+- "Convert orders.xml to Excel."
+- "Pull the invoice number, date and total out of invoice.pdf as JSON."
+- "Transcribe interview.mp3 to text."
+- "Convert every PNG in this folder to WebP."
+- "Turn this supplier file into one row per line item, and keep the converter so I can run it again next month."
 
-## Installation
+## What is in the plugin
 
-### Claude Code
+| Skill | What it does |
+|-------|--------------|
+| `convert` | Documents, PDF, data formats, images, audio, video, e-books, subtitles, OCR, web pages, and custom converters |
+| `parse` | Named fields from invoices, receipts, statements, forms and scans, as JSON, CSV or Excel |
+| `transcribe` | MP3, WAV and FLAC recordings to text, in 54 languages |
 
-```bash
-claude plugin marketplace add conversiontools/agent-skills
-claude plugin install conversiontools@conversiontools-skills
-```
+The plugin connects Claude to the hosted Conversion Tools server at `mcp.conversiontools.io`. You sign in with your own Conversion Tools account. A free account includes 100 conversions a month.
 
-Restart Claude Code after installation. The MCP server connects automatically.
+## What the plugin runs, sends and saves
 
-### Cursor
+- **Runs:** on a machine that already has `ctio`, the Conversion Tools command-line tool, Claude checks its version, asks you once, and then uses it for conversions. Without `ctio`, or if you say no, Claude uses the hosted server. The plugin doesn't add software to your machine and doesn't sign in to `ctio` for you. More about it: [ctio](https://conversiontools.io/docs/ctio).
+- **Sends:** the files, links and instructions you give it for a conversion go to Conversion Tools over HTTPS, under your account. AI-powered converters, document extraction and transcription read the content of the file with AI.
+- **Saves:** results are saved where you ask for them. Custom converters and saved field lists stay in your Conversion Tools account so you can use them again.
 
-```bash
-/add-plugin conversiontools
-```
+It doesn't create audio, images or video with AI.
 
-Or add the repo as a plugin source, then install `conversiontools` from the plugins browser.
+## If something doesn't work
 
-### OpenAI Codex
-
-```bash
-codex plugin marketplace add conversiontools/agent-skills
-```
-
-Start Codex, open the plugins browser with `/plugins`, and install the `conversiontools` plugin.
-
-### Grok Build
-
-Once listed in the Grok marketplace, run `/marketplace` inside Grok Build and install `conversiontools`. In the meantime, add the MCP server with `grok mcp add conversiontools --url "https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media"`.
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/conversiontools/agent-skills
-```
-
-Update later with `gemini extensions update conversiontools`. (The standalone [conversiontools/gemini-extension](https://github.com/conversiontools/gemini-extension) repo also works and stays current.)
-
-### ctio CLI (best for shell-driven workflows)
-
-Single-binary CLI, no Node/Bun runtime required. Pipes nicely with `jq`, handles arbitrarily large files via streaming.
-
-**Windows (scoop):**
-
-```bash
-scoop bucket add conversiontools https://github.com/conversiontools/scoop-bucket
-scoop install ctio
-```
-
-**macOS / Linux (Homebrew):**
-
-```bash
-brew install conversiontools/tap/ctio
-```
-
-Or download a binary from <https://github.com/conversiontools/ctio/releases> - commands for each platform are in the [ctio docs](https://conversiontools.io/docs/ctio).
-
-### Any MCP client
-
-Connect to the hosted MCP server:
-
-```
-https://mcp.conversiontools.io/mcp?toolsets=all&exclude=generated-media
-```
-
-That URL offers file conversion, custom converters (AI Studio) and document data extraction (Parse), the same as this plugin. It does not generate audio, images or video with AI.
-
----
-
-| Skill | Description |
-|-------|-------------|
-| [convert](https://github.com/conversiontools/agent-skills/tree/main/skills/convert) | Convert files between 140+ formats using Conversion Tools. Two surfaces - the `ctio` CLI (preferred when shell access is available) and the hosted MCP server (zero-install). Supports documents, data formats (incl. Parquet), images (incl. JXL), audio, video, e-books, OCR, AI extraction, transcription, subtitles (SRT, VTT, ASS), and website screenshots. Plus build a custom converter from a plain-language description (AI Studio) when no standard one fits. |
-| [parse-integration](https://github.com/conversiontools/agent-skills/tree/main/skills/parse-integration) | Extract named fields from documents (invoices, receipts, purchase orders, bank statements, forms, scans) as structured JSON with Parse by Conversion Tools, and build a production integration against its API - API key, schema design, submit, poll until terminal, failure handling, webhooks instead of polling, and CSV/XLSX export. Includes copy-pasteable Python and Node.js clients. |
-| [transcribe](https://github.com/conversiontools/agent-skills/tree/main/skills/transcribe) | Transcribe MP3, WAV and FLAC recordings, or the sound of a video, to plain text. 54 languages, detected automatically. |
-
-## Supported Conversions
-
-- **Documents**: Word, PowerPoint, Excel, Markdown, ODS to/from PDF, HTML, Text, LaTeX
-- **Data**: JSON, CSV, XML, YAML, Parquet, JSONL, BSON, Excel - with validators and formatters
-- **Images**: PNG, JPG, WebP, AVIF, HEIC, JXL (JPEG XL), SVG, BMP, TIFF, GIF
-- **PDF**: Extract to Word, Excel, CSV, Text, HTML, Images (JPG, PNG, SVG, TIFF), EPUB
-- **Audio**: MP3, WAV, FLAC - plus AI transcription
-- **Video**: MP4, MOV, MKV, AVI - plus audio extraction
-- **E-books**: EPUB, MOBI, AZW, AZW3, FB2, FBZ, PDF
-- **OCR**: Extract text from images and scanned PDFs - output as Text or searchable PDF
-- **AI-powered**: Smart extraction from complex documents, subtitle translation, transcription
-- **Subtitles**: SRT, VTT, ASS - bidirectional conversions
-- **Web**: Website screenshots to PDF, JPG, PNG
-- **Custom (AI Studio)**: describe a transformation in plain language and have a reusable converter built, run, and returned - for when no standard converter fits
-
-## Authentication
-
-For the MCP server, you'll be prompted to authenticate via OAuth in your browser on first use. For the `ctio` CLI, run `ctio auth login` once and paste an API token from [conversiontools.io/profile](https://conversiontools.io/profile). Free accounts get 100 conversions per month (10 per day). Paid plans available at [conversiontools.io/pricing](https://conversiontools.io/pricing).
-
-## Links
-
-- [All agent integrations](https://conversiontools.io/docs/agents)
-- [ctio CLI docs](https://conversiontools.io/docs/ctio)
-- [MCP server docs](https://conversiontools.io/docs/mcp)
-- [Parse docs (document data extraction)](https://parse.conversiontools.io/docs)
-- [Pricing](https://conversiontools.io/pricing)
-- [Support](https://conversiontools.io/contact)
+- **No Conversion Tools tools on claude.ai or in Cowork:** open Customize > Plugins > Conversion Tools > Connectors and select Connect.
+- **A message about a limit:** it is the limit of your plan. The [pricing page](https://conversiontools.io/pricing) lists every plan.
+- **The download link expired:** ask Claude for a new link, the conversion doesn't have to run again.
+- **Anything else:** [contact support](https://conversiontools.io/contact).
 
 ## Privacy
 
-The plugin sends the files and documents you ask it to process to Conversion Tools (conversiontools.io) over HTTPS, under your own account. What is stored and for how long is in the [Privacy Policy](https://conversiontools.io/privacy-policy).
+What is stored and for how long is in the [Privacy Policy](https://conversiontools.io/privacy-policy).
 
 ## License
 
