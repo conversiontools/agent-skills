@@ -18,7 +18,7 @@ Convert files between 140+ formats, pull data out of documents, transcribe recor
 | `parse` | Named fields from invoices, receipts, statements, forms and scans, as JSON, CSV or Excel |
 | `transcribe` | MP3, WAV and FLAC recordings to text, in 54 languages |
 
-The plugin connects Claude to the hosted Conversion Tools server at `mcp.conversiontools.io`. You sign in with your own Conversion Tools account. A free account includes 100 conversions a month.
+The plugin connects Claude to the hosted Conversion Tools server at `mcp.conversiontools.io`. This is the same server as the [Conversion Tools connector](https://claude.ai/directory/connectors/conversiontools-mcp) in Claude's directory. You sign in with your own Conversion Tools account. A free account includes 100 conversions a month.
 
 ## What the plugin runs, sends and saves
 
